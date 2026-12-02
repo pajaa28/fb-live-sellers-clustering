@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Engagement Segmentation — Facebook Live Sellers Thailand</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0F1117; --surface:#171A23; --surface-2:#1E222D; --text:#EDEFF5; --muted:#9BA1B5; --border:#272B38;
+    --c0:#6C8EF5; --c1:#8C97A8; --c2:#4FD6C4; --c3:#FF6B5B; --c4:#F5B942;
+    color-scheme: dark;
+    box-sizing:border-box;
+    padding-top: env(safe-area-inset-top,0px);
+    padding-bottom: env(safe-area-inset-bottom,0px);
+  }
+  @media (prefers-color-scheme: light){
+    :root:not([data-theme="dark"]){
+      --bg:#F6F7FA; --surface:#FFFFFF; --surface-2:#EEF0F4; --text:#14161C; --muted:#5C6376; --border:#E1E4EA;
+      color-scheme: light;
+    }
+  }
+  *{box-sizing:border-box;}
+  html{scroll-padding-top:env(safe-area-inset-top,0px);}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.5;}
+  .wrap{max-width:900px;margin:0 auto;padding:48px 24px 64px;}
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0;letter-spacing:-0.01em;}
+  .eyebrow{color:var(--muted);font-size:14px;margin-bottom:8px;}
+  h1{font-size:clamp(28px,5vw,42px);font-weight:700;line-height:1.1;margin-bottom:16px;}
+  .lede{color:var(--muted);font-size:17px;max-width:62ch;margin-bottom:36px;}
+  .stats{display:flex;gap:28px;flex-wrap:wrap;margin-bottom:48px;}
+  .stat b{display:block;font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;}
+  .stat span{color:var(--muted);font-size:13px;}
+  section{margin-bottom:48px;}
+  h2{font-size:21px;margin-bottom:18px;}
+  .dist-bar{display:flex;height:34px;border-radius:8px;overflow:hidden;margin-bottom:14px;border:1px solid var(--border);}
+  .dist-seg{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#0B0C10;}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);}
+  .legend span{display:inline-flex;align-items:center;gap:6px;}
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;}
+  .card{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:10px;padding:18px 20px;}
+  .card h3{font-size:16px;margin-bottom:4px;}
+  .card .size{color:var(--muted);font-size:13px;margin-bottom:10px;}
+  .card p{font-size:14px;margin:0 0 10px;}
+  .card .rec{font-size:13px;color:var(--text);background:var(--surface-2);border-radius:6px;padding:8px 10px;}
+  .metric-block{margin-bottom:22px;}
+  .metric-title{font-size:13px;color:var(--muted);margin-bottom:10px;text-transform:none;}
+  .bar-row{display:flex;align-items:center;gap:10px;margin-bottom:6px;font-size:13px;}
+  .bar-label{width:112px;flex-shrink:0;color:var(--muted);}
+  .bar-track{flex:1;background:var(--surface-2);border-radius:5px;height:16px;overflow:hidden;}
+  .bar-fill{height:100%;border-radius:5px;}
+  .bar-val{width:70px;text-align:right;flex-shrink:0;font-variant-numeric:tabular-nums;}
+  .pipeline{display:flex;flex-wrap:wrap;gap:8px;color:var(--muted);font-size:13px;}
+  .pipeline span:not(:last-child)::after{content:" → ";color:var(--border);}
+  footer{border-top:1px solid var(--border);padding-top:22px;color:var(--muted);font-size:13px;}
+  footer .tags{margin-top:8px;}
+  footer .tags span{display:inline-block;background:var(--surface);border:1px solid var(--border);border-radius:5px;padding:3px 9px;margin:0 6px 6px 0;font-size:12px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Data mining case study</div>
+  <h1>Not every post earns attention the same way</h1>
+  <p class="lede">K-Means clustering on 6,996 posts from Facebook pages that run live sales in Thailand, grouped by how people actually react to them — not what they're about.</p>
+
+  <div class="stats">
+    <div class="stat"><b>6,996</b><span>posts analyzed</span></div>
+    <div class="stat"><b>5</b><span>engagement clusters</span></div>
+    <div class="stat"><b>14</b><span>features used</span></div>
+    <div class="stat"><b>0.34</b><span>silhouette score</span></div>
+  </div>
+
+  <section>
+    <h2>How the posts split</h2>
+    <div class="dist-bar">
+      <div class="dist-seg" style="width:5.1%;background:var(--c0);">5%</div>
+      <div class="dist-seg" style="width:60.5%;background:var(--c1);color:#fff;">61%</div>
+      <div class="dist-seg" style="width:30.7%;background:var(--c2);">31%</div>
+      <div class="dist-seg" style="width:2.8%;background:var(--c3);color:#fff;"></div>
+      <div class="dist-seg" style="width:0.9%;background:var(--c4);"></div>
+    </div>
+    <div class="legend">
+      <span><i class="dot" style="background:var(--c0)"></i>Status Post (359)</span>
+      <span><i class="dot" style="background:var(--c1)"></i>Standard Photo (4,233)</span>
+      <span><i class="dot" style="background:var(--c2)"></i>Interactive Video (2,148)</span>
+      <span><i class="dot" style="background:var(--c3)"></i>Viral Video (193)</span>
+      <span><i class="dot" style="background:var(--c4)"></i>Passive Link (63)</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>The five clusters</h2>
+    <div class="grid">
+      <div class="card" style="--accent:var(--c0)">
+        <h3>Status Post</h3>
+        <div class="size">359 posts · 5.1%</div>
+        <p>Plain text updates. Mid-range reactions, almost never shared — typical for text content.</p>
+        <div class="rec">Use for quick announcements and flash promos.</div>
+      </div>
+      <div class="card" style="--accent:var(--c1)">
+        <h3>Standard Photo</h3>
+        <div class="size">4,233 posts · 60.5%</div>
+        <p>All photos. The largest group, and the lowest engagement across every single metric — the real baseline.</p>
+        <div class="rec">Needs format experiments: carousels, sharper captions.</div>
+      </div>
+      <div class="card" style="--accent:var(--c2)">
+        <h3>Interactive Video</h3>
+        <div class="size">2,148 posts · 30.7%</div>
+        <p>All video. Moderate reactions, but comments and shares well above photos — video prompts discussion.</p>
+        <div class="rec">Good fit for Q&A and testimonial content.</div>
+      </div>
+      <div class="card" style="--accent:var(--c3)">
+        <h3>Viral Video</h3>
+        <div class="size">193 posts · 2.8%</div>
+        <p>A small set of videos with reactions, comments and shares far above every other cluster.</p>
+        <div class="rec">Study what these posts share and replicate for launches.</div>
+      </div>
+      <div class="card" style="--accent:var(--c4)">
+        <h3>Passive Link</h3>
+        <div class="size">63 posts · 0.9%</div>
+        <p>All link posts. Reactions are decent, but comments and shares are the lowest of any cluster.</p>
+        <div class="rec">Add a clearer call-to-action to turn reactions into shares.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Engagement by cluster</h2>
+    <div class="metric-block">
+      <div class="metric-title">Avg. reactions per post</div>
+      <div class="bar-row"><span class="bar-label">Status Post</span><div class="bar-track"><div class="bar-fill" style="width:47.3%;background:var(--c0)"></div></div><span class="bar-val">443</span></div>
+      <div class="bar-row"><span class="bar-label">Standard Photo</span><div class="bar-track"><div class="bar-fill" style="width:18.4%;background:var(--c1)"></div></div><span class="bar-val">172</span></div>
+      <div class="bar-row"><span class="bar-label">Interactive Video</span><div class="bar-track"><div class="bar-fill" style="width:24.1%;background:var(--c2)"></div></div><span class="bar-val">226</span></div>
+      <div class="bar-row"><span class="bar-label">Viral Video</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--c3)"></div></div><span class="bar-val">935</span></div>
+      <div class="bar-row"><span class="bar-label">Passive Link</span><div class="bar-track"><div class="bar-fill" style="width:39.6%;background:var(--c4)"></div></div><span class="bar-val">370</span></div>
+    </div>
+    <div class="metric-block">
+      <div class="metric-title">Avg. comments per post</div>
+      <div class="bar-row"><span class="bar-label">Status Post</span><div class="bar-track"><div class="bar-fill" style="width:3%;background:var(--c0)"></div></div><span class="bar-val">36</span></div>
+      <div class="bar-row"><span class="bar-label">Standard Photo</span><div class="bar-track"><div class="bar-fill" style="width:3%;background:var(--c1)"></div></div><span class="bar-val">13</span></div>
+      <div class="bar-row"><span class="bar-label">Interactive Video</span><div class="bar-track"><div class="bar-fill" style="width:10.2%;background:var(--c2)"></div></div><span class="bar-val">373</span></div>
+      <div class="bar-row"><span class="bar-label">Viral Video</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--c3)"></div></div><span class="bar-val">3,667</span></div>
+      <div class="bar-row"><span class="bar-label">Passive Link</span><div class="bar-track"><div class="bar-fill" style="width:3%;background:var(--c4)"></div></div><span class="bar-val">6</span></div>
+    </div>
+    <div class="metric-block">
+      <div class="metric-title">Avg. shares per post</div>
+      <div class="bar-row"><span class="bar-label">Status Post</span><div class="bar-track"><div class="bar-fill" style="width:3%;background:var(--c0)"></div></div><span class="bar-val">2.6</span></div>
+      <div class="bar-row"><span class="bar-label">Standard Photo</span><div class="bar-track"><div class="bar-fill" style="width:3%;background:var(--c1)"></div></div><span class="bar-val">2.2</span></div>
+      <div class="bar-row"><span class="bar-label">Interactive Video</span><div class="bar-track"><div class="bar-fill" style="width:12.8%;background:var(--c2)"></div></div><span class="bar-val">74</span></div>
+      <div class="bar-row"><span class="bar-label">Viral Video</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--c3)"></div></div><span class="bar-val">579</span></div>
+      <div class="bar-row"><span class="bar-label">Passive Link</span><div class="bar-track"><div class="bar-fill" style="width:3%;background:var(--c4)"></div></div><span class="bar-val">4.4</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Pipeline</h2>
+    <div class="pipeline">
+      <span>Clean &amp; dedupe</span><span>Engineer time features</span><span>Encode &amp; scale</span><span>Elbow + Silhouette (K=5)</span><span>K-Means</span><span>PCA for visualization</span><span>Profile &amp; name clusters</span>
+    </div>
+  </section>
+
+  <footer>
+    Dataset: UCI Machine Learning Repository — Facebook Live Sellers in Thailand. Analysis by Faza Karima, Information Systems student at Universitas Dian Nuswantoro.
+    <div class="tags"><span>Python</span><span>pandas</span><span>scikit-learn</span><span>Yellowbrick</span><span>PCA</span><span>Seaborn</span></div>
+  </footer>
+</div>
+</body>
+</html>
