@@ -2,7 +2,7 @@
 
 Unsupervised segmentation of 7,050 posts from Thai live-selling Facebook pages, using K-Means clustering to find distinct engagement behaviors beyond simple post type.
 
-[**Live dashboard →**](https://github.io)
+[**Live dashboard →**](https://pajaa28.github.io/fb-live-sellers-clustering/)
 
 ## Problem
 
