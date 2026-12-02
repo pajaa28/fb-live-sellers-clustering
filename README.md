@@ -44,7 +44,6 @@ Python, pandas, scikit-learn, Yellowbrick, Seaborn/Matplotlib, PCA.
 * `Tugas3A\_KMeans\_Facebook\_Live\_Sellers.ipynb` — full analysis notebook
 * `facebook\_live\_sellers\_thailand.csv` — source dataset
 
-\---
 
 Faza Karima · Information Systems student, Universitas Dian Nuswantoro
 
